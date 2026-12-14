@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1010" width="1240" height="1010">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6660"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/></marker></defs>
+<rect x="0" y="0" width="1240" height="1010" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.2"/>
+<text x="40" y="40" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#17201d" text-anchor="start">AgroWater — модульная архитектура клиентского приложения (React 19 · Redux Toolkit · Feature-based)</text>
+<text x="40" y="62" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6660" text-anchor="start">Слои зависят только от нижележащих слоёв; фичи не импортируют друг друга (правило ESLint no-restricted-imports). Связь фич — через события store и композицию на уровне страниц.</text>
+<rect x="40" y="84" width="890" height="212" rx="14" fill="#e0f2ef" stroke="#0f766e" stroke-width="1.4"/>
+<text x="56" y="106" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f766e" text-anchor="start">app — Composition Root</text>
+<rect x="40" y="324" width="890" height="74" rx="14" fill="#eef0ea" stroke="#8a948e" stroke-width="1.4"/>
+<text x="56" y="346" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#8a948e" text-anchor="start">pages — композиция фич по маршрутам (React.lazy)</text>
+<rect x="40" y="426" width="890" height="214" rx="14" fill="#fdf6e7" stroke="#b45309" stroke-width="1.4"/>
+<text x="56" y="448" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#b45309" text-anchor="start">features — независимые функциональные модули (public API: index.ts)</text>
+<rect x="40" y="668" width="890" height="122" rx="14" fill="#e0f0fa" stroke="#0284c7" stroke-width="1.4"/>
+<text x="56" y="690" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0284c7" text-anchor="start">shared — переиспользуемая инфраструктура (без бизнес-логики фич)</text>
+<rect x="40" y="818" width="890" height="122" rx="14" fill="#f1ecfb" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="56" y="840" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7c3aed" text-anchor="start">domain/hydrology — чистая предметная модель (TypeScript, без React/Redux)</text>
+<rect x="56.0" y="118" width="278.0" height="76" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="66.0" y="137" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">Store</text>
+<text x="66.0" y="154" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">configureStore + combineSlices</text>
+<text x="66.0" y="168" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">rootReducer (сброс при logout)</text>
+<text x="66.0" y="182" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">middleware: thunk(extra), log</text>
+<rect x="346.0" y="118" width="278.0" height="76" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="356.0" y="137" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">Services (DI)</text>
+<text x="356.0" y="154" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">createServices(transport)</text>
+<text x="356.0" y="168" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">HttpClient + feature APIs</text>
+<text x="356.0" y="182" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">solver port → thunk.extra</text>
+<rect x="636.0" y="118" width="278.0" height="76" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="646.0" y="137" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">Listener middleware</text>
+<text x="646.0" y="154" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">Mediator/Observer:</text>
+<text x="646.0" y="168" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">события фич → уведомления,</text>
+<text x="646.0" y="182" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">инвалидация кэшей</text>
+<rect x="56.0" y="206" width="278.0" height="76" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="66.0" y="225" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">Router</text>
+<text x="66.0" y="242" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">createHashRouter</text>
+<text x="66.0" y="256" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">RequireAuth (RBAC guard)</text>
+<text x="66.0" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">lazy pages + Suspense</text>
+<rect x="346.0" y="206" width="278.0" height="76" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="356.0" y="225" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">Layout &amp; UX</text>
+<text x="356.0" y="242" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">AppLayout, ErrorBoundary</text>
+<text x="356.0" y="256" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">Toaster, ThemeController</text>
+<text x="356.0" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">DevPanel (монитор Redux)</text>
+<rect x="636.0" y="206" width="278.0" height="76" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="646.0" y="225" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">Bootstrap</text>
+<text x="646.0" y="242" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">выбор Transport: MSW SW</text>
+<text x="646.0" y="256" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">или in-memory fallback</text>
+<text x="646.0" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">persistence (localStorage)</text>
+<rect x="56.0" y="356" width="96.75" height="30" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="66.0" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="650" fill="#17201d" text-anchor="start">Dashboard</text>
+<rect x="164.75" y="356" width="96.75" height="30" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="174.75" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="650" fill="#17201d" text-anchor="start">Fields</text>
+<rect x="273.5" y="356" width="96.75" height="30" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="283.5" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="650" fill="#17201d" text-anchor="start">FieldDetails</text>
+<rect x="382.25" y="356" width="96.75" height="30" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="392.25" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="650" fill="#17201d" text-anchor="start">Tasks</text>
+<rect x="491.0" y="356" width="96.75" height="30" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="501.0" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="650" fill="#17201d" text-anchor="start">Allocation</text>
+<rect x="599.75" y="356" width="96.75" height="30" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="609.75" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="650" fill="#17201d" text-anchor="start">Notifications</text>
+<rect x="708.5" y="356" width="96.75" height="30" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="718.5" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="650" fill="#17201d" text-anchor="start">Settings · Profile</text>
+<rect x="817.25" y="356" width="96.75" height="30" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="827.25" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="650" fill="#17201d" text-anchor="start">Login · Architecture</text>
+<rect x="56.0" y="460" width="205.5" height="80" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="66.0" y="479" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">auth</text>
+<text x="66.0" y="496" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">login / restoreSession / profile</text>
+<text x="66.0" y="510" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">RBAC: can(role, permission)</text>
+<text x="66.0" y="524" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">RequireAuth, LoginContainer</text>
+<rect x="273.5" y="460" width="205.5" height="80" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="283.5" y="479" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">fields</text>
+<text x="283.5" y="496" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">entityAdapter, optimistic delete</text>
+<text x="283.5" y="510" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">FieldsViewContext (useReducer)</text>
+<text x="283.5" y="524" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">Container ⇄ Presenter (table)</text>
+<rect x="491.0" y="460" width="205.5" height="80" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="501.0" y="479" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">tasks</text>
+<text x="501.0" y="496" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">Kanban, drag &amp; drop</text>
+<text x="501.0" y="510" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">optimistic move + rollback</text>
+<text x="501.0" y="524" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">PlanTaskButton (entry point)</text>
+<rect x="708.5" y="460" width="205.5" height="80" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="718.5" y="479" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">weather</text>
+<text x="718.5" y="496" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">кэш по ключу region|date</text>
+<text x="718.5" y="510" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">дедупликация в condition</text>
+<text x="718.5" y="524" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">useWeather(regions, date)</text>
+<rect x="56.0" y="552" width="205.5" height="80" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="66.0" y="571" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">allocation</text>
+<text x="66.0" y="588" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">runAllocation → AllocationSolver</text>
+<text x="66.0" y="602" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">сравнение стратегий, сценарии</text>
+<text x="66.0" y="616" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">race guard по requestId</text>
+<rect x="273.5" y="552" width="205.5" height="80" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="283.5" y="571" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">analytics</text>
+<text x="283.5" y="588" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">buildDashboardModel (pure)</text>
+<text x="283.5" y="602" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">графики Recharts</text>
+<text x="283.5" y="616" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">KPI, ET₀, влага, задачи</text>
+<rect x="491.0" y="552" width="205.5" height="80" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="501.0" y="571" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">notifications</text>
+<text x="501.0" y="588" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">entityAdapter, dedupeKey</text>
+<text x="501.0" y="602" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">Bell, Center, Toaster</text>
+<text x="501.0" y="616" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">наполняется listener'ами</text>
+<rect x="708.5" y="552" width="205.5" height="80" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="718.5" y="571" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">settings</text>
+<text x="718.5" y="588" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">тема, единицы, модельная дата</text>
+<text x="718.5" y="602" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">горизонт, mock latency/errors</text>
+<text x="718.5" y="616" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">resetDemoData (через DI)</text>
+<rect x="56.0" y="702" width="162.0" height="74" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="66.0" y="721" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">shared/api</text>
+<text x="66.0" y="738" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">HttpClient, ApiError</text>
+<text x="66.0" y="752" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">Transport (Strategy)</text>
+<text x="66.0" y="766" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">contracts (DTO)</text>
+<rect x="230.0" y="702" width="162.0" height="74" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="240.0" y="721" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">shared/ui</text>
+<text x="240.0" y="738" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">Button, Card, Modal</text>
+<text x="240.0" y="752" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">StatCard, Tabs, States</text>
+<text x="240.0" y="766" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">ChartTooltip</text>
+<rect x="404.0" y="702" width="162.0" height="74" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="414.0" y="721" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">shared/hooks</text>
+<text x="414.0" y="738" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">useDebounce</text>
+<text x="414.0" y="752" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">useLocalStorage</text>
+<text x="414.0" y="766" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">useDisclosure, useMediaQuery</text>
+<rect x="578.0" y="702" width="162.0" height="74" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="588.0" y="721" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">shared/lib</text>
+<text x="588.0" y="738" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">format (ru-RU), storage</text>
+<text x="588.0" y="752" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">actionLog (external store)</text>
+<text x="588.0" y="766" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">useThunkDispatch</text>
+<rect x="752.0" y="702" width="162.0" height="74" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="762.0" y="721" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">shared/styles</text>
+<text x="762.0" y="738" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">design tokens (CSS vars)</text>
+<text x="762.0" y="752" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">light / dark темы</text>
+<text x="762.0" y="766" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">компоненты, layout</text>
+<rect x="56.0" y="852" width="205.5" height="74" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="66.0" y="871" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">et0 · cropCoefficient</text>
+<text x="66.0" y="888" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">ET₀ Харгривс–Самани (ур. 52)</text>
+<text x="66.0" y="902" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">Ra (ур. 21), Kc(t) по фазам</text>
+<text x="66.0" y="916" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">эффективные осадки Pe</text>
+<rect x="273.5" y="852" width="205.5" height="74" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="283.5" y="871" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">waterBalance · demand</text>
+<text x="283.5" y="888" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">TAW, RAW, Ks (ур. 82–84)</text>
+<text x="283.5" y="902" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">Dr,i баланс (ур. 85)</text>
+<text x="283.5" y="916" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">NIR → брутто-объём, м³</text>
+<rect x="491.0" y="852" width="205.5" height="74" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="501.0" y="871" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">allocation</text>
+<text x="501.0" y="888" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">Стюарт/FAO-33: Ya/Ym, Ky</text>
+<text x="501.0" y="902" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">4 стратегии + оптимум (LP)</text>
+<text x="501.0" y="916" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">индекс Джейна, кривая Q→₸</text>
+<rect x="708.5" y="852" width="205.5" height="74" rx="8" fill="#ffffff" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="718.5" y="871" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#17201d" text-anchor="start">catalog · types</text>
+<text x="718.5" y="888" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">культуры, почвы, регионы</text>
+<text x="718.5" y="902" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">КПД техники полива</text>
+<text x="718.5" y="916" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6660" text-anchor="start">Field, WeatherDay</text>
+<line x1="200" y1="296" x2="200" y2="322" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="200" y1="398" x2="200" y2="424" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="200" y1="640" x2="200" y2="666" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="200" y1="790" x2="200" y2="816" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="480" y1="296" x2="480" y2="322" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="480" y1="398" x2="480" y2="424" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="480" y1="640" x2="480" y2="666" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="480" y1="790" x2="480" y2="816" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="760" y1="296" x2="760" y2="322" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="760" y1="398" x2="760" y2="424" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="760" y1="640" x2="760" y2="666" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="760" y1="790" x2="760" y2="816" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="924" y="312" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#5b6660" text-anchor="end">зависимости только вниз ↓</text>
+<rect x="958" y="668" width="242" height="272" rx="14" fill="#fff7ed" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="972" y="692" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#b45309" text-anchor="start">mocks — mock backend</text>
+<text x="972" y="718" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6660" text-anchor="start">MSW handlers (REST /api/*)</text>
+<text x="972" y="737" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6660" text-anchor="start">auth · fields · tasks · weather · scenarios</text>
+<text x="972" y="756" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6660" text-anchor="start">in-memory DB → localStorage</text>
+<text x="972" y="775" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6660" text-anchor="start">climate.ts — детерм. генератор погоды</text>
+<text x="972" y="794" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6660" text-anchor="start">latency / error-rate (chaos)</text>
+<text x="972" y="813" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6660" text-anchor="start"></text>
+<text x="972" y="832" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="650" fill="#5b6660" text-anchor="start">Адаптеры Transport:</text>
+<text x="972" y="851" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6660" text-anchor="start">• fetch → Service Worker (MSW)</text>
+<text x="972" y="870" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6660" text-anchor="start">• getResponse() in-memory</text>
+<text x="972" y="889" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6660" text-anchor="start">• те же handlers в тестах</text>
+<line x1="958" y1="740" x2="932" y2="720" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrb)" stroke-dasharray="5 4"/>
+<rect x="958" y="84" width="242" height="556" rx="14" fill="#f8f9f6" stroke="#c9cec2" stroke-width="1.2"/>
+<text x="972" y="108" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#17201d" text-anchor="start">Однонаправленный поток данных</text>
+<rect x="972" y="124" width="214" height="28" rx="6" fill="#ffffff" stroke="#e1e4dc" stroke-width="1.2"/>
+<text x="984" y="142" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="500" fill="#17201d" text-anchor="start">1. UI (Presenter) → callback</text>
+<line x1="1079.0" y1="152" x2="1079.0" y2="164" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="972" y="173" width="214" height="28" rx="6" fill="#ffffff" stroke="#e1e4dc" stroke-width="1.2"/>
+<text x="984" y="191" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="500" fill="#17201d" text-anchor="start">2. Container: dispatch(thunk)</text>
+<line x1="1079.0" y1="201" x2="1079.0" y2="213" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="972" y="222" width="214" height="28" rx="6" fill="#ffffff" stroke="#e1e4dc" stroke-width="1.2"/>
+<text x="984" y="240" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="500" fill="#17201d" text-anchor="start">3. thunk(arg, { extra: Services })</text>
+<line x1="1079.0" y1="250" x2="1079.0" y2="262" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="972" y="271" width="214" height="28" rx="6" fill="#ffffff" stroke="#e1e4dc" stroke-width="1.2"/>
+<text x="984" y="289" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="500" fill="#17201d" text-anchor="start">4. feature API → HttpClient</text>
+<line x1="1079.0" y1="299" x2="1079.0" y2="311" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="972" y="320" width="214" height="28" rx="6" fill="#ffffff" stroke="#e1e4dc" stroke-width="1.2"/>
+<text x="984" y="338" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="500" fill="#17201d" text-anchor="start">5. Transport → MSW handler</text>
+<line x1="1079.0" y1="348" x2="1079.0" y2="360" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="972" y="369" width="214" height="28" rx="6" fill="#ffffff" stroke="#e1e4dc" stroke-width="1.2"/>
+<text x="984" y="387" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="500" fill="#17201d" text-anchor="start">6. Response → fulfilled/rejected</text>
+<line x1="1079.0" y1="397" x2="1079.0" y2="409" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="972" y="418" width="214" height="28" rx="6" fill="#ffffff" stroke="#e1e4dc" stroke-width="1.2"/>
+<text x="984" y="436" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="500" fill="#17201d" text-anchor="start">7. reducer (Immer) → новый state</text>
+<line x1="1079.0" y1="446" x2="1079.0" y2="458" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="972" y="467" width="214" height="28" rx="6" fill="#ffffff" stroke="#e1e4dc" stroke-width="1.2"/>
+<text x="984" y="485" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="500" fill="#17201d" text-anchor="start">8. listener → notifications, кэши</text>
+<line x1="1079.0" y1="495" x2="1079.0" y2="507" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="972" y="516" width="214" height="28" rx="6" fill="#ffffff" stroke="#e1e4dc" stroke-width="1.2"/>
+<text x="984" y="534" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="500" fill="#17201d" text-anchor="start">9. selector (memo) → Container</text>
+<line x1="1079.0" y1="544" x2="1079.0" y2="556" stroke="#5b6660" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="972" y="565" width="214" height="28" rx="6" fill="#ffffff" stroke="#e1e4dc" stroke-width="1.2"/>
+<text x="984" y="583" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="500" fill="#17201d" text-anchor="start">10. Presenter → re-render</text>
+<text x="40" y="972" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5b6660" text-anchor="start">Паттерны: Feature-based архитектура · Container/Presenter · Dependency Injection (thunk.extraArgument, Ports &amp; Adapters) · Mediator (listener middleware)</text>
+<text x="40" y="992" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5b6660" text-anchor="start">Strategy (Transport, AllocationSolver) · Entity Adapter (нормализация) · Optimistic UI с откатом · Memoized selectors · Route-level code splitting</text>
+</svg>

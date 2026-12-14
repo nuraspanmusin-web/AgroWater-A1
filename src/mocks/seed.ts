@@ -1,0 +1,205 @@
+import type { Field } from '@/domain/hydrology';
+import type { IrrigationTask, Scenario, User } from '@/shared/api/contracts';
+
+const now = '2026-07-10T08:00:00.000Z';
+
+export interface SeedUser extends User {
+  password: string;
+}
+
+export const seedUsers: SeedUser[] = [
+  {
+    id: 'u_admin',
+    email: 'admin@agrowater.kz',
+    password: 'demo123',
+    name: 'Айдар Сапаров',
+    role: 'admin',
+    position: 'Руководитель водохозяйственной службы',
+    organization: 'Ассоциация водопользователей «Сырдарья»',
+    phone: '+7 701 000 00 01',
+  },
+  {
+    id: 'u_agro',
+    email: 'agronom@agrowater.kz',
+    password: 'demo123',
+    name: 'Мадина Ержанова',
+    role: 'agronomist',
+    position: 'Главный агроном',
+    organization: 'ТОО «Мактаарал Агро»',
+    phone: '+7 701 000 00 02',
+  },
+  {
+    id: 'u_view',
+    email: 'viewer@agrowater.kz',
+    password: 'demo123',
+    name: 'Ерлан Тулегенов',
+    role: 'viewer',
+    position: 'Аналитик (только просмотр)',
+    organization: 'Бассейновая инспекция',
+  },
+];
+
+const f = (p: Omit<Field, 'createdAt' | 'updatedAt'>): Field => ({ ...p, createdAt: now, updatedAt: now });
+
+export const seedFields: Field[] = [
+  f({
+    id: 'fld_1',
+    name: 'Мактаарал-1',
+    region: 'turkestan',
+    crop: 'cotton',
+    soil: 'loam',
+    irrigation: 'furrow',
+    area: 120,
+    plantingDate: '2026-04-25',
+    soilMoisture: 0.2,
+    priority: 1,
+  }),
+  f({
+    id: 'fld_2',
+    name: 'Мактаарал-2',
+    region: 'turkestan',
+    crop: 'cotton',
+    soil: 'sandyLoam',
+    irrigation: 'drip',
+    area: 85,
+    plantingDate: '2026-04-28',
+    soilMoisture: 0.12,
+    priority: 1,
+  }),
+  f({
+    id: 'fld_3',
+    name: 'Шиели — рисовая карта',
+    region: 'kyzylorda',
+    crop: 'rice',
+    soil: 'clay',
+    irrigation: 'flood',
+    area: 150,
+    plantingDate: '2026-05-10',
+    soilMoisture: 0.35,
+    priority: 2,
+  }),
+  f({
+    id: 'fld_4',
+    name: 'Жалагаш — люцерна',
+    region: 'kyzylorda',
+    crop: 'alfalfa',
+    soil: 'loam',
+    irrigation: 'sprinkler',
+    area: 60,
+    plantingDate: '2026-06-01',
+    soilMoisture: 0.24,
+    priority: 3,
+  }),
+  f({
+    id: 'fld_5',
+    name: 'Талдыкорган — кукуруза',
+    region: 'almaty',
+    crop: 'maize',
+    soil: 'loam',
+    irrigation: 'sprinkler',
+    area: 95,
+    plantingDate: '2026-05-05',
+    soilMoisture: 0.19,
+    priority: 2,
+  }),
+  f({
+    id: 'fld_6',
+    name: 'Каскелен — картофель',
+    region: 'almaty',
+    crop: 'potato',
+    soil: 'sandyLoam',
+    irrigation: 'drip',
+    area: 40,
+    plantingDate: '2026-05-01',
+    soilMoisture: 0.175,
+    priority: 1,
+  }),
+  f({
+    id: 'fld_7',
+    name: 'Байзак — пшеница',
+    region: 'zhambyl',
+    crop: 'wheat',
+    soil: 'loam',
+    irrigation: 'sprinkler',
+    area: 110,
+    plantingDate: '2026-04-10',
+    soilMoisture: 0.22,
+    priority: 3,
+  }),
+  f({
+    id: 'fld_8',
+    name: 'Мерке — подсолнечник',
+    region: 'zhambyl',
+    crop: 'sunflower',
+    soil: 'sandyLoam',
+    irrigation: 'furrow',
+    area: 70,
+    plantingDate: '2026-05-01',
+    soilMoisture: 0.11,
+    priority: 2,
+  }),
+];
+
+const t = (p: Omit<IrrigationTask, 'createdAt' | 'updatedAt'>): IrrigationTask => ({ ...p, createdAt: now, updatedAt: now });
+
+export const seedTasks: IrrigationTask[] = [
+  t({
+    id: 'tsk_1',
+    title: 'Вегетационный полив по бороздам',
+    fieldId: 'fld_1',
+    type: 'irrigation',
+    status: 'planned',
+    dueDate: '2026-07-16',
+    volume: 14_000,
+    assignee: 'Мадина Ержанова',
+  }),
+  t({
+    id: 'tsk_2',
+    title: 'Проверка капельных линий',
+    fieldId: 'fld_2',
+    type: 'maintenance',
+    status: 'inProgress',
+    dueDate: '2026-07-15',
+    assignee: 'Бригада №2',
+  }),
+  t({
+    id: 'tsk_3',
+    title: 'Замер влажности почвы (TDR)',
+    fieldId: 'fld_8',
+    type: 'inspection',
+    status: 'planned',
+    dueDate: '2026-07-17',
+    assignee: 'Мадина Ержанова',
+  }),
+  t({
+    id: 'tsk_4',
+    title: 'Поддержание слоя воды на чеках',
+    fieldId: 'fld_3',
+    type: 'irrigation',
+    status: 'inProgress',
+    dueDate: '2026-07-15',
+    volume: 22_000,
+    assignee: 'Бригада №1',
+  }),
+  t({
+    id: 'tsk_5',
+    title: 'Полив дождевальной машиной',
+    fieldId: 'fld_5',
+    type: 'irrigation',
+    status: 'done',
+    dueDate: '2026-07-12',
+    volume: 6_500,
+    assignee: 'Бригада №3',
+  }),
+  t({
+    id: 'tsk_6',
+    title: 'Очистка распределительного канала',
+    fieldId: 'fld_4',
+    type: 'maintenance',
+    status: 'done',
+    dueDate: '2026-07-11',
+    assignee: 'Бригада №1',
+  }),
+];
+
+export const seedScenarios: Scenario[] = [];
